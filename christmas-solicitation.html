@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Donation Drive</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#17352a;--pine2:#0f2619;--panel:#1f4636;--paper:#fffdf8;--ink:#2a2622;--berry:#a8232f;--gold:#d3a94c;--line:#d9d2c3;--muted:#6b645b;--on-pine:#f1ece0;--soft:#f6f1e4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pine:#10261d;--pine2:#091810;--panel:#173628}}
+:root[data-theme="dark"]{--pine:#10261d;--pine2:#091810;--panel:#173628}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:"Source Sans 3","Segoe UI",sans-serif;line-height:1.6;font-size:1.05rem}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;line-height:1.25;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.2rem}
+a{color:inherit}
+.btn{display:inline-block;font:inherit;font-weight:700;padding:.75rem 1.3rem;border-radius:4px;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn-gold{background:var(--gold);color:#2b2108}.btn-gold:hover{background:#e0b95c}
+.btn-line{border-color:#8fa99a;color:var(--on-pine)}.btn-line:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+nav{background:var(--pine2);color:var(--on-pine)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.8rem;padding-bottom:.8rem}
+nav b{font-family:"Libre Baskerville",serif}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand img{height:44px;width:auto;display:block}
+nav ul{display:flex;gap:1.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:.95rem}nav a:hover{color:var(--gold)}
+
+.hero{background:var(--pine);color:var(--on-pine);padding:5rem 0 4.5rem;text-align:left;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:15ch;font-weight:400}
+.hero p{max-width:46ch;color:#cfd9cc;font-size:1.15rem;margin:1.2rem 0 1.6rem}
+.hero .when{display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.8rem;color:var(--gold);font-weight:600}
+.hero .cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.garland{height:12px;background:radial-gradient(circle at 10px 6px,var(--berry) 4.5px,transparent 5.5px) 0 0/40px 12px,radial-gradient(circle at 30px 6px,var(--gold) 4.5px,transparent 5.5px) 0 0/40px 12px}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(520px)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+
+section.block{padding:4rem 0}
+section.alt{background:var(--paper)}
+.block h2{font-size:clamp(1.5rem,3.5vw,2.1rem);margin-bottom:1rem}
+.lead{max-width:62ch}
+
+.meter{background:var(--pine);color:var(--on-pine);border-radius:8px;padding:1.4rem;margin:1.5rem 0}
+.meter .nums{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-weight:700;margin-bottom:.7rem}
+.bar{height:16px;background:#0f2619;border-radius:8px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,var(--berry),var(--gold));width:0;transition:width .8s}
+.needs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.needs li{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--berry);border-radius:4px;padding:1rem 1.1rem}
+.needs b{display:block;font-size:1.3rem;color:var(--berry)}
+
+.avatar{border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;background:var(--berry)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2rem 1.2rem;margin-top:1.5rem}
+.member{text-align:center;line-height:1.3}
+.member .avatar{width:128px;height:128px;margin:0 auto .7rem;font-size:2.3rem;border:4px solid var(--gold)}
+.member b{display:block;color:var(--pine)}.member span{color:var(--muted);font-size:.95rem}
+
+.letter{background:var(--paper);font-family:"Libre Baskerville",Georgia,serif;line-height:1.8;font-size:1rem;padding:clamp(1.4rem,5vw,3.4rem);border-top:8px solid var(--berry);border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.15);overflow-wrap:anywhere}
+.alt .letter{background:var(--soft)}
+.letter .head{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1.4rem}
+.letter .org{font-size:1.3rem;font-weight:700;color:var(--pine);margin:0}
+.letter .meta{font-family:"Source Sans 3",sans-serif;color:var(--muted);margin:.2rem 0 0}
+.letter p{margin:0 0 1.1rem}
+.sign{font-family:"Pinyon Script",cursive;font-size:2.2rem;line-height:1.2;color:var(--pine);margin:.2rem 0 0!important}
+.role{font-family:"Source Sans 3",sans-serif;color:var(--muted);margin:0!important}
+.slip{margin-top:2rem;padding-top:1.1rem;border-top:2px dashed var(--muted);font-family:"Source Sans 3",sans-serif;line-height:2}
+.slip h3{font-size:1.05rem;margin-bottom:.3rem}
+.blank{display:inline-block;border-bottom:1px solid var(--ink);min-width:9rem}
+.lettertools{margin-top:1.2rem}
+.btn-dark{background:var(--pine);color:var(--on-pine)}.btn-dark:hover{background:var(--panel)}
+
+.give{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.4rem}
+.give div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1.2rem}
+.give h3{font-size:1.05rem;margin-bottom:.4rem;color:var(--pine)}
+.give p{margin:0}
+footer{background:var(--pine2);color:#b9c6b8;text-align:center;padding:2rem 1rem;font-size:.95rem}
+
+/* hidden editor: open with #edit in the address bar */
+#editor{display:none;position:fixed;top:0;right:0;bottom:0;width:min(360px,100%);background:var(--panel);color:var(--on-pine);overflow-y:auto;z-index:50;padding:calc(1rem + env(safe-area-inset-top,0px)) 1.1rem 2rem;box-shadow:-8px 0 30px rgba(0,0,0,.4);font-size:1rem}
+body.editing #editor{display:block}
+#editor h2{font-size:1.1rem;margin:1.2rem 0 .3rem}
+#editor .hint{font-size:.9rem;color:#c9d3c6;margin:0 0 .6rem}
+#editor label{display:block;font-size:.88rem;font-weight:600;margin:.7rem 0 .2rem}
+#editor input[type=text],#editor input[type=date],#editor input[type=number],#editor textarea{width:100%;font:inherit;padding:.45rem .6rem;border:0;border-radius:4px;background:#f6f2e8;color:var(--ink)}
+#editor textarea{min-height:7rem;resize:vertical}
+.mrow{background:#17352a;border-radius:6px;padding:.6rem;margin-bottom:.6rem}
+.mrow .top{display:flex;gap:.6rem;align-items:center}
+.mrow .avatar{width:48px;height:48px;flex:none;font-size:1rem}
+.mrow input{margin-bottom:.3rem}
+.mrow .acts{display:flex;gap:.6rem;align-items:center}
+.file{background:#f6f2e8;color:var(--ink);font-size:.85rem;font-weight:600;padding:.3rem .6rem;border-radius:4px;cursor:pointer;margin:0!important;display:inline-block}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.linkbtn{background:none;border:0;color:#f0b3b8;text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem}
+.sm{font:inherit;font-weight:600;padding:.45rem .8rem;border-radius:4px;border:1px solid #7e9a8a;background:none;color:var(--on-pine);cursor:pointer}
+
+/* peeking character */
+#peeker{position:fixed;right:0;bottom:22%;z-index:40;width:300px;font-size:4rem;line-height:1;cursor:pointer;
+transform:translateX(100%);transition:transform .45s cubic-bezier(.3,1.5,.5,1);user-select:none}
+#peeker.peek{transform:translateX(42%) rotate(-12deg)}
+#peeker.show{transform:translateX(-8px) rotate(6deg)}
+#pbubble{position:absolute;right:6px;bottom:100%;width:max-content;max-width:190px;background:#fff;color:var(--ink);
+font:600 .9rem/1.3 "Source Sans 3",sans-serif;padding:.5rem .75rem;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25);
+opacity:0;transform:scale(.6);transform-origin:bottom right;transition:opacity .25s,transform .25s}
+#peeker.show #pbubble{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){#peeker{display:none}}
+
+@media print{
+body{background:#fff}nav,.hero,.garland,footer,#editor,#peeker,.lettertools,section.block:not(#letter){display:none!important}
+section#letter{padding:0;background:#fff}.letter{box-shadow:none;background:#fff}
+.avatar{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+   <a class="brand" href="#">
+  <img src="Photos/logo.png" alt="Logo">
+  <b data-bind="org"></b>
+</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#needs">What we need</a></li>
+      <li><a href="#team">Our team</a></li>
+      <li><a href="#letter">Our letter</a></li>
+      <li><a href="#donate">Donate</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="wrap" style="position:relative">
+    <h1>Help us put Christmas on stage</h1>
+    <p>We are raising funds for costumes, props, and decorations for our Christmas performance.</p>
+    <div class="when"><span data-bind="dateLong"></span><span data-bind="venue"></span></div>
+    <div class="cta">
+      <a class="btn btn-gold" href="#donate">Donate now</a>
+      <a class="btn btn-line" href="#letter">Read our letter</a>
+    </div>
+  </div>
+</header>
+<div class="garland" aria-hidden="true"></div>
+
+<section class="block" id="about">
+  <div class="wrap">
+    <h2>Who we are</h2>
+   <p class="lead"><span data-bind="org"></span> is a team preparing a Christmas program for our company. We are asking for help with costumes, props, and decorations to make the show special.</p>
+  </div>
+</section>
+
+<section class="block alt" id="needs">
+  <div class="wrap">
+    <h2>What we need</h2>
+    <ul class="needs" id="needsList"></ul>
+  </div>
+</section>
+
+<section class="block" id="team">
+  <div class="wrap">
+    <h2>Meet our team</h2>
+    <p class="lead">These are the members who will be on stage this Christmas.</p>
+    <div class="team" id="team-grid"></div>
+  </div>
+</section>
+
+<section class="block alt" id="letter">
+  <div class="wrap">
+    <h2>Our letter to you</h2>
+    <article class="letter">
+      <div class="head"><p class="org" data-bind="org"></p><p class="meta" data-bind="today"></p></div>
+      <p><strong data-bind="recipient"></strong>,</p>
+      <p>Warm Christmas greetings! We are <span data-bind="org"></span>, and this year we are preparing a Christmas presentation for <span data-bind="audience"></span>. It will be held on <strong data-bind="dateLong"></strong> at <strong data-bind="venue"></strong>.</p>
+      <p>We are writing to ask for your help with the costumes, props, and decorations the show needs. Every donation, big or small, brings us closer.</p>
+      <p>Donations in kind are welcome too, such as fabric, costumes you no longer use, props, lights, or decorations. Every donor will be thanked during the program.</p>
+      <p>To donate or arrange a pickup, please contact us at <strong data-bind="contact"></strong>. Thank you for helping us share the joy of Christmas.</p>
+      <p>With sincere thanks,</p>
+      <p class="sign" data-bind="sender"></p>
+      <p class="role"><span data-bind="sender"></span>, <span data-bind="role"></span><br><span data-bind="org"></span></p>
+      <div class="slip">
+        <h3>Donation slip</h3>
+        Name / Company: <span class="blank"></span><br>
+        Amount: ₱ <span class="blank" style="min-width:6rem"></span> &nbsp; or in kind: <span class="blank"></span><br>
+        Signature: <span class="blank"></span>
+      </div>
+    </article>
+    <div class="lettertools"><button class="btn btn-dark" type="button" onclick="window.print()">Print this letter</button></div>
+  </div>
+</section>
+
+<section class="block" id="donate">
+  <div class="wrap">
+    <h2>How to donate</h2>
+    <p class="lead">Contact us and we will gladly arrange a pickup or tell you where to send your gift.</p>
+    <div class="give">
+      <div><h3>Give cash</h3><p>Message us at <strong data-bind="contact"></strong> and we will share how to send your donation.</p></div>
+      <div><h3>Give in kind</h3><p>Fabric, costumes, props, lights, or decorations. We can pick them up from you.</p></div>
+      <div><h3>Spread the word</h3><p>Share this page with friends, family, and local businesses who may want to help.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><span data-bind="org"></span> &middot; Merry Christmas from all of us</p>
+</footer>
+
+<div id="peeker" aria-hidden="true" onclick="document.getElementById('donate').scrollIntoView()">
+  <div id="pbubble"></div>
+  <img src="Photos/Screenshot 2026-12-04 094855 (1).png" alt="" style="width:100%;display:block">
+</div>
+
+<aside id="editor" aria-label="Page editor">
+  <button class="sm" type="button" id="closeEd" style="float:right">Close</button>
+  <h2 style="margin-top:0">Edit details</h2>
+  <p class="hint">Changes here show on this page only until you refresh. To keep them, edit CONFIG in the code.</p>
+  <label for="e-org">Group name</label><input type="text" id="e-org" data-k="org">
+  <label for="e-recipient">Letter addressed to</label><input type="text" id="e-recipient" data-k="recipient">
+  <label for="e-date">Program date</label><input type="date" id="e-date" data-k="date">
+  <label for="e-venue">Venue</label><input type="text" id="e-venue" data-k="venue">
+  <label for="e-audience">Who is the program for?</label><input type="text" id="e-audience" data-k="audience">
+  <label for="e-sender">Your name</label><input type="text" id="e-sender" data-k="sender">
+  <label for="e-role">Your role</label><input type="text" id="e-role" data-k="role">
+  <label for="e-contact">Contact</label><input type="text" id="e-contact" data-k="contact">
+  <label for="e-raised">Amount raised so far (₱)</label><input type="number" min="0" id="e-raised" data-k="raised">
+  <h2>What we need</h2>
+  <p class="hint">One per line: Item | amount</p>
+  <textarea id="e-needs" aria-label="Items needed"></textarea>
+  <h2>Members</h2>
+  <p class="hint">Upload a photo for each member.</p>
+  <div id="e-members"></div>
+  <button class="sm" type="button" id="addM">Add member</button>
+</aside>
+
+<script>
+/* ===== EDIT YOUR DETAILS HERE ===== 
+   For photos, put image files in a folder next to this file and write the path,
+   for example photo: "photos/maria.jpg". Leave "" to show initials. */
+var CONFIG = {
+  org: "Mayer Steel Pipe",
+  recipient: "Dear Valued Sponsor",
+  date: "2026-12-11",
+  venue: "Dad's World Buffet - 15 West Ave. Quezon City 1104 Metro Manila",
+  sender: "Cherry May Meting",
+  role: "Group Leader",
+  contact: "09355335512",
+  needs: [
+    ["Christmas costumes (Santa Hat, Plain White T-Shirt, Denim Jeans)", 8000],
+    ["Stage props and backdrop", 6000],
+    ["Decorations", 4000],
+    ["Gift wrapping and ribbons", 2000]
+  ],
+  members: [
+    { name: "Cherry May Meting", role: "Group Leader", photo: "Photos/Screenshot 2026-12-04 094855.png" },
+    { name: "JM", role: "Choreographer", photo: "Photos/JM.png" },
+    { name: "Stephen", role: "Main Dancer", photo: "Photos/Stephen.png" },
+    { name: "Aileen", role: "Main Dancer", photo: "Photos/Aileen.png" },
+    { name: "Lester", role: "Support", photo: "" }
+  ]
+};
+/* ===== END OF DETAILS ===== */
+
+(function () {
+  var S = JSON.parse(JSON.stringify(CONFIG));
+  var colors = ["#a8232f", "#2f6b4f", "#b07a1c", "#5b3f8f", "#1f6f8b", "#8a3b5c"];
+  function $(id) { return document.getElementById(id); }
+  function peso(n) { return "₱" + (Number(n) || 0).toLocaleString("en-PH"); }
+  function initials(name) {
+    var p = (name || "").trim().split(/\s+/).filter(Boolean);
+    return p.length ? (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase() : "?";
+  }
+  function longDate(v) {
+    var d = new Date(v + "T00:00:00");
+    return (!v || isNaN(d)) ? "a date to be announced" : d.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+  }
+  function avatar(m, i) {
+    var el = document.createElement("div"); el.className = "avatar";
+    if (m.photo) {
+      var img = document.createElement("img"); img.src = m.photo; img.alt = m.name || "Member photo";
+      img.onerror = function () { el.removeChild(img); el.style.background = colors[i % colors.length]; el.textContent = initials(m.name); };
+      el.appendChild(img);
+    } else { el.style.background = colors[i % colors.length]; el.textContent = initials(m.name); }
+    return el;
+  }
+  function total() { return S.needs.reduce(function (a, n) { return a + (Number(n[1]) || 0); }, 0); }
+
+  function render() {
+    var t = total(), pct = t ? Math.min(100, Math.round((Number(S.raised) || 0) / t * 100)) : 0;
+    var data = {
+      org: S.org || "Our group", recipient: S.recipient, dateLong: longDate(S.date), venue: S.venue,
+      audience: S.audience, sender: S.sender, role: S.role, contact: S.contact,
+      raisedFmt: peso(S.raised), totalFmt: peso(t),
+      today: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })
+    };
+    document.querySelectorAll("[data-bind]").forEach(function (el) { el.textContent = data[el.getAttribute("data-bind")]; });
+    var ul = $("needsList"); ul.innerHTML = "";
+    S.needs.forEach(function (n) {
+      var li = document.createElement("li");
+li.textContent = n[0]; ul.appendChild(li);
+    });
+    var g = $("team-grid"); g.innerHTML = "";
+    S.members.forEach(function (m, i) {
+      var c = document.createElement("div"); c.className = "member"; c.appendChild(avatar(m, i));
+      var n = document.createElement("b"); n.textContent = m.name || "Member name";
+      var r = document.createElement("span"); r.textContent = m.role;
+      c.appendChild(n); c.appendChild(r); g.appendChild(c);
+    });
+  }
+
+  /* editor (hidden unless the address ends with #edit) */
+  function fillEditor() {
+    document.querySelectorAll("#editor [data-k]").forEach(function (el) { el.value = S[el.getAttribute("data-k")]; });
+    $("e-needs").value = S.needs.map(function (n) { return n[0] + " | " + n[1]; }).join("\n");
+    var box = $("e-members"); box.innerHTML = "";
+    S.members.forEach(function (m, i) {
+      var row = document.createElement("div"); row.className = "mrow"; row.setAttribute("data-i", i);
+      var top = document.createElement("div"); top.className = "top"; top.appendChild(avatar(m, i));
+      var f = document.createElement("div"); f.style.flex = "1"; f.style.minWidth = "0";
+      f.innerHTML = '<input type="text" data-f="name" placeholder="Name" aria-label="Member name"><input type="text" data-f="role" placeholder="Role" aria-label="Member role">';
+      f.children[0].value = m.name; f.children[1].value = m.role;
+      top.appendChild(f);
+      var acts = document.createElement("div"); acts.className = "acts";
+      acts.innerHTML = '<label class="file">' + (m.photo ? "Change photo" : "Upload photo") + '<input type="file" accept="image/*" data-f="photo"></label><button type="button" class="linkbtn" data-rm="' + i + '">Remove</button>';
+      row.appendChild(top); row.appendChild(acts); box.appendChild(row);
+    });
+  }
+  function shrink(file, cb) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var im = new Image();
+      im.onload = function () {
+        var s = 360, c = document.createElement("canvas"); c.width = s; c.height = s;
+        var side = Math.min(im.width, im.height);
+        c.getContext("2d").drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, s, s);
+        cb(c.toDataURL("image/jpeg", 0.85));
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+  document.querySelectorAll("#editor [data-k]").forEach(function (el) {
+    el.addEventListener("input", function () { S[el.getAttribute("data-k")] = el.value; render(); });
+  });
+  $("e-needs").addEventListener("input", function () {
+    S.needs = this.value.split("\n").filter(function (l) { return l.trim(); }).map(function (l) {
+      var p = l.split("|"); return [p[0].trim(), p.length > 1 ? Number(p[1].replace(/[^0-9.]/g, "")) || 0 : 0];
+    });
+    render();
+  });
+  $("e-members").addEventListener("input", function (e) {
+    var row = e.target.closest(".mrow"), f = e.target.getAttribute("data-f");
+    if (!row || (f !== "name" && f !== "role")) return;
+    S.members[row.getAttribute("data-i")][f] = e.target.value; render();
+  });
+  $("e-members").addEventListener("change", function (e) {
+    var row = e.target.closest(".mrow");
+    if (!row || e.target.getAttribute("data-f") !== "photo" || !e.target.files[0]) return;
+    var i = row.getAttribute("data-i");
+    shrink(e.target.files[0], function (u) { S.members[i].photo = u; fillEditor(); render(); });
+  });
+  $("e-members").addEventListener("click", function (e) {
+    var i = e.target.getAttribute("data-rm");
+    if (i === null) return;
+    S.members.splice(i, 1); fillEditor(); render();
+  });
+  $("addM").addEventListener("click", function () {
+    S.members.push({ name: "", role: "Member", photo: "" }); fillEditor(); render();
+  });
+  function checkHash() {
+    var on = location.hash === "#edit";
+    document.body.classList.toggle("editing", on);
+    if (on) fillEditor();
+  }
+  $("closeEd").addEventListener("click", function () { location.hash = "#about"; });
+  window.addEventListener("hashchange", checkHash);
+
+  /* snow */
+  var sn = $("snow");
+  for (var k = 0; k < 28; k++) {
+    var d = document.createElement("i");
+    d.style.left = (Math.random() * 100) + "%";
+    d.style.animationDuration = (6 + Math.random() * 8) + "s";
+    d.style.animationDelay = (-Math.random() * 12) + "s";
+    d.style.width = d.style.height = (3 + Math.random() * 5) + "px";
+    sn.appendChild(d);
+  }
+
+  render(); checkHash();
+})();
+
+(function () {
+  var p = document.getElementById("peeker"), b = document.getElementById("pbubble"), n = 0;
+  var lines = ["Psst... want to donate? 🎁", "Don't mind me!", "Costumes aren't free, you know 😅", "Did you donate yet? 👀", "Just passing by... donate!"];
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function cycle() {
+    p.className = "peek";
+    setTimeout(function () {
+      b.textContent = lines[n++ % lines.length];
+      p.className = "show";
+      setTimeout(function () {
+        p.className = "";
+        setTimeout(cycle, 9000 + Math.random() * 6000);
+      }, 4200);
+    }, 1400);
+  }
+  setTimeout(cycle, 1000);
+})();
+
+</script>
+</body>
+</html>
